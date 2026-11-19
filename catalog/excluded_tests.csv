@@ -1,0 +1,7 @@
+﻿candidate_id,primitive_name,test,reason
+1011,q_normalize_vector2,test_normalize_vector2.c,broken relative include in source package
+1012,q_normalize_vector3,test_normalize_vector3.c,broken relative include in source package
+1329,angle_distance_q,test_properties.c,broken relative include in source package
+524,matrix2_trace_q,0524_matrix2-trace-q_test_composition.c,candidate package has no implementation; test links unrelated missing APIs
+529,matrix3_trace_q,0529_matrix3-trace-q_test_composition.c,candidate package has no implementation; test links unrelated missing APIs
+3541,lens_radial_r2_q,3541_lens-radial-r2-q_test_quat_composition.c,test targets unrelated quaternion norm API without source in this package

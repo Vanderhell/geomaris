@@ -1,0 +1,8 @@
+#include "../include/pc_rotation_matrix3_compose_q.h"
+#include <limits.h>
+#include <stddef.h>
+#include <stdint.h>
+#define ONE INT32_C(1073741824)
+#define CHECK(c) do{if(!(c))return __LINE__;}while(0)
+static int equal(const pc_matrix3_q*a,const pc_matrix3_q*b){for(unsigned i=0;i<9;i++)if(a->element[i]!=b->element[i])return 0;return 1;}
+int main(void){pc_matrix3_q id={{ONE,0,0,0,ONE,0,0,0,ONE}},rz={{0,-ONE,0,ONE,0,0,0,0,ONE}},rx={{ONE,0,0,0,0,-ONE,0,ONE,0}},out;CHECK(pc_rotation_matrix3_compose_q(&id,&rz,&out));CHECK(equal(&out,&rz));pc_matrix3_q rz_rx={{0,0,ONE,ONE,0,0,0,ONE,0}},rx_rz={{0,-ONE,0,0,0,-ONE,ONE,0,0}};CHECK(pc_rotation_matrix3_compose_q(&rz,&rx,&out));CHECK(equal(&out,&rz_rx));CHECK(pc_rotation_matrix3_compose_q(&rx,&rz,&out));CHECK(equal(&out,&rx_rz));CHECK(pc_rotation_matrix3_compose_q(&rx,&rz,&rx));CHECK(equal(&rx,&rx_rz));rx=(pc_matrix3_q){{ONE,0,0,0,0,-ONE,0,ONE,0}};CHECK(pc_rotation_matrix3_compose_q(&rx,&rz,&rz));CHECK(equal(&rz,&rx_rz));CHECK(!pc_rotation_matrix3_compose_q(NULL,&rz,&out));CHECK(!pc_rotation_matrix3_compose_q(&rz,NULL,&out));CHECK(!pc_rotation_matrix3_compose_q(&rz,&rx,NULL));pc_matrix3_q keep={{7,8,9,10,11,12,13,14,15}},wide={{ONE,0,0,0,ONE,0,0,0,INT32_MAX}};CHECK(!pc_rotation_matrix3_compose_q(&wide,&wide,&keep));CHECK(keep.element[0]==7&&keep.element[8]==15);pc_matrix3_q sumwide={{INT32_MAX,INT32_MAX,INT32_MAX,INT32_MAX,INT32_MAX,INT32_MAX,INT32_MAX,INT32_MAX,INT32_MAX}};CHECK(!pc_rotation_matrix3_compose_q(&sumwide,&sumwide,&keep));CHECK(keep.element[0]==7&&keep.element[8]==15);pc_matrix3_q ties={{3,0,0,0,0,0,0,0,0}},half={{INT32_C(1)<<29,0,0,0,0,0,0,0,0}};CHECK(pc_rotation_matrix3_compose_q(&ties,&half,&out));CHECK(out.element[0]==2);return 0;}

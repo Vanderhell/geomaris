@@ -1,0 +1,10 @@
+#ifndef RM_BARYCENTRIC_INTERP_TRIANGLE_Q_H
+#define RM_BARYCENTRIC_INTERP_TRIANGLE_Q_H
+#include <stdbool.h>
+#include <stdint.h>
+bool pc_barycentric_interp_triangle_q(
+    int16_t ax, int16_t ay, int16_t value_a_q15,
+    int16_t bx, int16_t by, int16_t value_b_q15,
+    int16_t cx, int16_t cy, int16_t value_c_q15,
+    int16_t px, int16_t py, int16_t *value_q15);
+#endif

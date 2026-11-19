@@ -1,0 +1,4 @@
+#ifndef PC_TRIANGLE_CONTAINS_EDGEAWARE_I32_H
+#define PC_TRIANGLE_CONTAINS_EDGEAWARE_I32_H
+#include "roundmath/triangle_contains_edgeaware_i32.h"
+#endif

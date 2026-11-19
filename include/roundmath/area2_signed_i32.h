@@ -1,0 +1,11 @@
+#ifndef RM_AREA2_SIGNED_I32_H
+#define RM_AREA2_SIGNED_I32_H
+#include <stdbool.h>
+#include <stdint.h>
+typedef struct { int8_t sign; uint64_t magnitude; } pc_signed_area2_i32;
+/* Exact signed doubled area determinant of three int32-coordinate points.
+ * sign is -1/0/+1; magnitude is absolute twice-area. Null output fails and
+ * preserves the output object. */
+bool pc_area2_signed_i32(int32_t ax,int32_t ay,int32_t bx,int32_t by,
+                         int32_t cx,int32_t cy,pc_signed_area2_i32 *area);
+#endif

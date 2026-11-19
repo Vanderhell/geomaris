@@ -1,0 +1,8 @@
+#ifndef RM_VECTOR_CLAMP_MAG3_Q_H
+#define RM_VECTOR_CLAMP_MAG3_Q_H
+#include <stdbool.h>
+#include <stdint.h>
+
+/* Clamp signed-Q15 int16 3D vector magnitude to nonnegative raw-Q15 radius. */
+bool pc_vector_clamp_mag3_q(const int16_t input_q15[3], int16_t max_magnitude_q15, int16_t output_q15[3]);
+#endif

@@ -1,0 +1,8 @@
+#ifndef RM_VECTOR_PROJECT3_Q_H
+#define RM_VECTOR_PROJECT3_Q_H
+#include <stdbool.h>
+#include <stdint.h>
+
+/* Project signed-Q15 int16 vector a onto nonzero vector b; fail atomically if output does not fit. */
+bool pc_vector_project3_q(const int16_t a_q15[3], const int16_t b_q15[3], int16_t out_q15[3]);
+#endif

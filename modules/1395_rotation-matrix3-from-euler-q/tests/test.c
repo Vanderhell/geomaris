@@ -1,0 +1,4 @@
+#include "../include/pc_rotation_matrix3_from_euler_q.h"
+#include <stdint.h>
+#define CHECK(c) do{if(!(c))return __LINE__;}while(0)
+int main(void){int32_t m[9];uint32_t s=1395;CHECK(!pc_rotation_matrix3_from_euler_q(0,0,0,0));CHECK(pc_rotation_matrix3_from_euler_q(0,0,0,m));CHECK(m[0]==1073741824&&m[4]==1073741824&&m[8]==1073741824);for(unsigned i=0;i<10000;i++){s=s*1664525u+1013904223u;uint32_t a=s;s=s*1664525u+1013904223u;uint32_t b=s;s=s*1664525u+1013904223u;uint32_t c=s;CHECK(pc_rotation_matrix3_from_euler_q(a,b,c,m));for(unsigned j=0;j<9;j++)CHECK(m[j]>=-1073741824&&m[j]<=1073741824);for(unsigned r=0;r<3;r++){int64_t n=0;for(unsigned k=0;k<3;k++)n+=(int64_t)m[3*r+k]*m[3*r+k];CHECK(n>=(INT64_C(1)<<60)-(INT64_C(1)<<37)&&n<=(INT64_C(1)<<60)+(INT64_C(1)<<37));}}return 0;}
