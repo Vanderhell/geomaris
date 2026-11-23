@@ -1,5 +1,4 @@
 #include "pc_matrix2_scale_q.h"
-#include "roundmath/one_pole_smoother_q.h"
 #include <limits.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -152,12 +151,9 @@ int main(void)
         const uint32_t alpha = next_u32(&seed) % 65537u;
         size_t k;
         for (k = 0u; k < 4u; ++k) input.element[k] = as_i32(next_u32(&seed));
+        CHECK(oracle_scale(&input, (int32_t)alpha, 16u, &expected));
         CHECK(pc_matrix2_scale_q(&input, (int32_t)alpha, 16u, &actual));
-        for (k = 0u; k < 4u; ++k) {
-            int32_t state = 0;
-            CHECK(pc_one_pole_smoother_q(input.element[k], alpha, &state));
-            CHECK(state == actual.element[k]);
-        }
+        CHECK(equal(&actual, &expected));
     }
 
     for (slot = 0u; slot < 4u; ++slot) {

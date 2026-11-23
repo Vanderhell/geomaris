@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_barycentric_interp_triangle_q.h"
 #include <assert.h>
 #include <stdint.h>

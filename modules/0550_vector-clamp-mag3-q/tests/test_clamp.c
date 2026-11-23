@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_vector_clamp_mag3_q.h"
 #include <limits.h>
 #include <math.h>

@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "roundmath/feasible_intersection_i32.h"
 #include "roundmath/range_intersects_i32.h"
 #include <assert.h>

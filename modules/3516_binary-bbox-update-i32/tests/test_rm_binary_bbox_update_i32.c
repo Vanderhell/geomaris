@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_binary_bbox_update_i32.h"
 #include <limits.h>
 #include <stdint.h>

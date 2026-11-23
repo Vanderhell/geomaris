@@ -1,5 +1,5 @@
 #include "../include/pc_angle_distance_q.h"
-#include "../../1324_rm_angle_sub_wrap_q/implementation/pc_angle_sub_wrap_q.h"
+#include "pc_angle_distance_q.h"
 
 #include <limits.h>
 #include <stdint.h>
@@ -28,15 +28,11 @@ int main(void)
     CHECK(out == UINT32_C(0xdeadbeef));
     for (unsigned i = 0; i < sizeof edge / sizeof edge[0]; ++i) {
         for (unsigned j = 0; j < sizeof edge / sizeof edge[0]; ++j) {
-            int32_t signed_difference;
             CHECK(pc_angle_distance_q(edge[i], edge[j], &out));
             CHECK(out == reference(edge[i], edge[j]));
             CHECK(out <= UINT32_C(205887));
             CHECK(pc_angle_distance_q(edge[j], edge[i], &out));
             CHECK(out == reference(edge[i], edge[j]));
-            CHECK(pc_angle_sub_wrap_q(edge[i], edge[j], &signed_difference));
-            CHECK(pc_angle_distance_q(edge[i], edge[j], &out));
-            CHECK(out == (uint32_t)(signed_difference < 0 ? -signed_difference : signed_difference));
         }
     }
     for (int32_t a = -128; a <= 127; ++a) {

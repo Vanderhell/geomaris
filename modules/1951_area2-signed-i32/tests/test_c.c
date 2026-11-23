@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_area2_signed_i32.h"
 #include <assert.h>
 #include <stdint.h>
