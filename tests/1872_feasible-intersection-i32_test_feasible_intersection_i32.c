@@ -14,7 +14,7 @@ static int reference(int32_t al,int32_t au,int32_t bl,int32_t bu,int32_t *lo,int
 
 int main(void)
 {
-    int32_t lo,hi,expected_lo,expected_hi;
+    int32_t lo,hi,expected_lo=0,expected_hi=0;
     int al,au,bl,bu;
     uint32_t state=UINT32_C(0x1872a64d);
     unsigned i;
