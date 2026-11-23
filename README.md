@@ -1,8 +1,7 @@
-<p align="center"><img src="assets/banner.svg" alt="Geomaris — Vectors, transforms, geometry and spatial predicates"></p>
+<p align="center"><img src="assets/banner.svg" alt="Geomaris"></p>
 
 # Geomaris
 
-**Vectors, transforms, geometry and spatial predicates.**
 
 > **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 
