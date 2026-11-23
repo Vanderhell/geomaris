@@ -1,5 +1,5 @@
-#ifndef PRIMITIVECORE_MATRIX3_Q_H
-#define PRIMITIVECORE_MATRIX3_Q_H
+#ifndef GEOMARIS_MATRIX3_Q_H
+#define GEOMARIS_MATRIX3_Q_H
 
 #include <stdint.h>
 
