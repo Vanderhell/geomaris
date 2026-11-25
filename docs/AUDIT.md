@@ -10,7 +10,7 @@
 - Normalized source-body comparison against the prior revision: 78/79 API bodies unchanged after symbol/include normalization. The single body change is `matrix3_scale_q`, documented below; an extra transitively exposed triangle API was also mapped.
 - Host matrix: GCC Debug/Release 154/154 each; Clang Debug/Release 154/154 each; MSVC Debug/Release 148/148 each (six optional wide-integer tests unavailable on MSVC).
 - Installed CMake package consumer: GCC Release, 1/1 PASS.
-- GCC ASan/UBSan and Clang sanitizers: NOT RUN because the local runtimes were unavailable; remote Actions has not yet run for this revision.
+- GCC ASan/UBSan and Clang sanitizers: NOT RUN because the local runtimes were unavailable; the exact-commit Actions run 45689194975 was blocked before job start by GitHub account billing/spending-limit policy, so remote tests are NOT RUN.
 - Current ESP32-S3 validation and per-API performance/memory measurement: **HW NOT VERIFIED / NOT MEASURED**.
 
 ## Confirmed defects and corrections

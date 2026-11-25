@@ -46,7 +46,7 @@ For selective source integration, compile `src/sector_distance_u32.c`, add `incl
 
 ## Validation status
 
-Direct CTest call sites cover 79/79 callable API declarations. Local GCC, Clang, and MSVC Debug/Release suites pass on this revision; sanitizer and remote Actions evidence are pending/limited as recorded in [Testing](docs/TESTING.md). The full independent per-API contract and oracle review is still in progress. The repository workflow status is visible on the [Actions page](https://github.com/Vanderhell/geomaris/actions). ESP32-S3 API-level validation for the current source revision: **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for the evidence and remaining scope.
+Direct CTest call sites cover 79/79 callable API declarations. Local GCC, Clang, and MSVC Debug/Release suites pass on this revision; sanitizer evidence is unavailable locally, and the exact-commit Actions workflow was blocked before tests started by GitHub account billing policy, as recorded in [Testing](docs/TESTING.md). The full independent per-API contract and oracle review is still in progress. The repository workflow status is visible on the [Actions page](https://github.com/Vanderhell/geomaris/actions). ESP32-S3 API-level validation for the current source revision: **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for the evidence and remaining scope.
 
 ## Documentation
 

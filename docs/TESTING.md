@@ -29,7 +29,7 @@ ctest --test-dir build-release -C Release --output-on-failure
 - GCC ASan: **NOT RUN**; this Windows GCC installation has no `libasan` runtime.
 - GCC UBSan: **NOT RUN**; this Windows GCC installation has no `libubsan` runtime.
 - Clang sanitizer runs: **NOT RUN**; available Windows Clang toolchain could not link its ASan runtime, and WSL access was denied.
-- GitHub Actions for this revision: **NOT RUN** yet; remote validation must be checked after push.
+- GitHub Actions run [45689194975](https://github.com/Vanderhell/geomaris/actions/runs/45689194975) on commit `4127992075fdd8c9463b156cfe84f9fb98c6199b`: **BLOCKED BEFORE JOB START**. GitHub annotations cite failed recent account payments or a spending limit. No CI test steps executed, so this is not a code-test result.
 
 These results establish host build and test execution only. Independent contract and oracle review remains in progress.
 
