@@ -1,0 +1,10 @@
+#ifndef GEOMARIS_INTERNAL_GEO_DELTA_LON_Q_H
+#define GEOMARIS_INTERNAL_GEO_DELTA_LON_Q_H
+#include <stdint.h>
+
+/* Shortest east-positive longitude delta in Q16.16 degrees, [-180,180).
+ * Any int32 longitude codes are accepted; antipode maps to -180 degrees. */
+int32_t geomaris_geo_delta_lon_q(int32_t from_lon_q16_16,
+                           int32_t to_lon_q16_16);
+
+#endif

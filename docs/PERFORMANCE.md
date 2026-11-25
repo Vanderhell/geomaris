@@ -1,10 +1,15 @@
-# Geomaris Performance and memory
+# Geomaris performance and memory
 
-## Measured project-level evidence
+## Current product revision
 
-- ESP32-S3 project marker: `GEOMARIS_ALL48_PASS`; project test firmware binary: 383504 bytes.
-- Static RAM reported by the toolchain: 22224 bytes for the `WHOLE_SKETCH` scope; this includes the test sketch/runtime and is not an isolated library footprint.
-- Per-API cycles and median/minimum/maximum timings: NOT MEASURED.
-- Isolated library flash, isolated static RAM and measured stack high-water: NOT MEASURED.
+- Per-API cycles and minimum/median/maximum time: **NOT MEASURED**.
+- Isolated library flash contribution: **NOT MEASURED**.
+- Isolated static RAM: **NOT MEASURED**.
+- Stack use: **NOT MEASURED**.
+- Current ESP32-S3 API-level validation: **HW NOT VERIFIED**.
 
-Whole-test-firmware size must not be presented as library-only size. No per-operation timing or memory guarantee is claimed.
+## Historical project-level record
+
+A previous whole-test-firmware record reported a 383,504-byte binary and 22,224 bytes of static RAM for the `WHOLE_SKETCH` scope. Those values include the validation harness and runtime and are not isolated Geomaris library measurements. The older `GEOMARIS_ALL48_PASS` marker covered test programs, not an individually identified check for every current public API. These records predate the current product namespace and build layout and are not current-revision hardware verification.
+
+No worst-case timing or memory guarantee is inferred from those results.

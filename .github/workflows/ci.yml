@@ -25,7 +25,7 @@ jobs:
           - { os: ubuntu-latest, compiler: gcc-ubsan, configuration: Debug }
     steps:
       - uses: actions/checkout@v4
-      - name: Configure (GCC/Clang)
+      - name: Configure (GCC and Clang)
         if: runner.os != 'Windows'
         shell: bash
         run: |
@@ -33,13 +33,28 @@ jobs:
           flags=""
           if [ "$compiler" = gcc-asan ]; then compiler=gcc; flags="-fsanitize=address -fno-omit-frame-pointer"; fi
           if [ "$compiler" = gcc-ubsan ]; then compiler=gcc; flags="-fsanitize=undefined -fno-sanitize-recover=all"; fi
-          cmake -S . -B build -DCMAKE_C_COMPILER="$compiler" -DCMAKE_BUILD_TYPE="${{ matrix.configuration }}" -DSTRICT_WARNINGS=ON -DBUILD_TESTING=ON -DCMAKE_C_FLAGS="$flags" -DCMAKE_EXE_LINKER_FLAGS="$flags"
+          cmake -S . -B build -DCMAKE_C_COMPILER="$compiler" -DCMAKE_BUILD_TYPE="${{ matrix.configuration }}" -DGEOMARIS_STRICT_WARNINGS=ON -DGEOMARIS_BUILD_TESTS=ON -DCMAKE_C_FLAGS="$flags" -DCMAKE_EXE_LINKER_FLAGS="$flags"
       - name: Configure (MSVC)
         if: runner.os == 'Windows'
-        run: cmake -S . -B build -DSTRICT_WARNINGS=ON -DBUILD_TESTING=ON
+        run: cmake -S . -B build -DGEOMARIS_STRICT_WARNINGS=ON -DGEOMARIS_BUILD_TESTS=ON -DGEOMARIS_BUILD_INT128_REFERENCE_TESTS=OFF
       - name: Build
         run: cmake --build build --config ${{ matrix.configuration }} --parallel 2
-      - name: Compile preserved module implementations
-        run: cmake --build build --config ${{ matrix.configuration }} --target geomaris_module_sources --parallel 2
-      - name: Run tests
+      - name: Test
         run: ctest --test-dir build -C ${{ matrix.configuration }} --output-on-failure
+
+  package-consumer:
+    name: Installed CMake package consumer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure library
+        run: cmake -S . -B build-package -DCMAKE_BUILD_TYPE=Release -DGEOMARIS_BUILD_TESTS=OFF -DGEOMARIS_STRICT_WARNINGS=ON
+      - name: Build and install
+        run: |
+          cmake --build build-package --parallel 2
+          cmake --install build-package --prefix "$RUNNER_TEMP/geomaris-prefix"
+      - name: Build installed consumer
+        run: |
+          cmake -S tests/package_consumer -B consumer-build -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/geomaris-prefix" -DCMAKE_BUILD_TYPE=Release
+          cmake --build consumer-build --parallel 2
+          ctest --test-dir consumer-build --output-on-failure

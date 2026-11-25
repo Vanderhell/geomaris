@@ -1,9 +1,0 @@
-#ifndef RM_HEADING_PITCH_FROM_VEC3_Q_H
-#define RM_HEADING_PITCH_FROM_VEC3_Q_H
-#include <stdbool.h>
-#include <stdint.h>
-/* Q1.30 vector -> heading Q0.32 turns CCW from +X and signed pitch turns. */
-bool pc_heading_pitch_from_vec3_q(const int32_t vector_q1_30[3],
-                                  uint32_t *heading_turns_q0_32,
-                                  int32_t *pitch_turns_q0_32);
-#endif

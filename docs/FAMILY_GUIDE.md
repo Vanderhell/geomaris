@@ -1,15 +1,11 @@
-# Geomaris Family Guide
+# Geomaris functional guide
 
-Project focus: Vectors, transforms, geometry and spatial predicates.
+Geomaris groups deterministic geometry and coordinate operations into functional areas. These are navigation groups, not claims of interchangeable contracts.
 
-The family labels reflect source-catalog metadata. Similar names or family labels do not imply equivalent contracts. Read the public header, implementation, and test evidence for the selected primitive.
+- **Vectors and orientation:** vector angles, projections, reflections, normalization, quaternions and rotation matrices.
+- **Planar and spatial geometry:** AABBs, capsules, spheres, triangles, polygons and exact orientation predicates.
+- **Coordinate transforms:** affine and local/world transformations.
+- **Geographic coordinates:** longitude normalization, geographic bounds and latitude/longitude deltas.
+- **Lookup-table geometry:** segment slopes, approximation error, knot merging and point reduction.
 
-## Catalog families
-
-- `general_helpers`: 7 candidate package(s).
-- `q_format_and_numeric`: 8 candidate package(s).
-- `vectors_shapes_and_intersections`: 65 candidate package(s).
-
-## Readiness
-
-This tree is an import and review workspace rather than a validated release. See `docs/AUDIT.md` and `docs/TESTING.md` for direct-test gaps and verification limits.
+Use the [API reference](API_REFERENCE.md) for each declaration and its available header contract. API semantic review is still in progress; unspecified behavior must not be inferred from names alone.

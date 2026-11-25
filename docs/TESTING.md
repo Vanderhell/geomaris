@@ -1,34 +1,38 @@
-# Geomaris Testing
+# Geomaris testing
 
-## Reproduce the strict C99 host checks
+## Registered tests and API coverage
+
+`GEOMARIS_BUILD_TESTS=ON` registers a CTest executable for each public header, a combined C++98 public-header build, a whole-object link check, and the C tests under `tests/`. All **79/79 callable API declarations** in `include/geomaris/` have a direct call in a CTest-wired source. The original 72 test source bodies were preserved after include/namespace normalization; 71 are body-identical and the matrix scaling test adds the reproduced Release regression. One API direct-coverage test and a whole-object link test were added. Three historical tests under `tests/excluded/` remain preserved but are not registered by CTest. This syntactic count does not prove every semantic boundary or failure contract is covered.
+
+Release test checks remain active: CMake undefines `NDEBUG` for test targets (`-UNDEBUG` on GCC/Clang, `/UNDEBUG` on MSVC). The six optional wide-integer reference tests require `__int128`; they ran under GCC and Clang and were skipped for MSVC.
+
+## Reproduce
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build -DGEOMARIS_BUILD_TESTS=ON -DGEOMARIS_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
-cmake -S . -B build-release -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build-release -DGEOMARIS_BUILD_TESTS=ON -DGEOMARIS_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build-release --config Release
 ctest --test-dir build-release -C Release --output-on-failure
 ```
 
-## Recorded host results (2026-11-23)
+## Current source revision results
 
-- GCC 16.1.0 Debug/Release: PASS (135 / 135 CTest entries).
-- Clang 22.1.8 Debug/Release: PASS (135 / 135 CTest entries).
-- MSVC Debug/Release: PASS / PASS (local project run plus private Actions for projects with remotes).
-- GCC 13.3.0 ASan/UBSan: PASS / PASS on the current source revision (Ubuntu 24.04 via WSL locally or private Actions).
-- Root CTest C source files: 69.
-- Direct-call inventory: 53/93 names occur in root CTest source files; 50 have a direct call in preserved module test sources; 36 have no located direct call.
+- GCC 16.1.0, WinLibs POSIX/UCRT, Debug: **154/154 PASS**.
+- GCC 16.1.0, WinLibs POSIX/UCRT, Release: **154/154 PASS**.
+- Clang 22.1.8 targeting `x86_64-w64-windows-gnu`, Debug: **154/154 PASS**.
+- Clang 22.1.8 targeting `x86_64-w64-windows-gnu`, Release: **154/154 PASS**.
+- MSVC 19.42.34444, Debug: **148/148 PASS**; six optional `__int128` reference tests not available.
+- MSVC 19.42.34444, Release: **148/148 PASS**; six optional `__int128` reference tests not available.
+- Installed `Geomaris::Geomaris` package consumer with GCC Release: **1/1 PASS**.
+- GCC ASan: **NOT RUN**; this Windows GCC installation has no `libasan` runtime.
+- GCC UBSan: **NOT RUN**; this Windows GCC installation has no `libubsan` runtime.
+- Clang sanitizer runs: **NOT RUN**; available Windows Clang toolchain could not link its ASan runtime, and WSL access was denied.
+- GitHub Actions for this revision: **NOT RUN** yet; remote validation must be checked after push.
 
-The call inventory is syntactic evidence, not a review of test assertions, oracle independence, or semantic completeness. CMake currently enables compatible module test sources by default; project test status is reported separately and must be checked before treating any source call as validated. Release checks remain active through `-UNDEBUG` (GCC/Clang) or `/UNDEBUG` (MSVC) on test targets.
+These results establish host build and test execution only. Independent contract and oracle review remains in progress.
 
-## ESP32-S3 evidence
+## Hardware evidence
 
-- Current hardware status: `HW NOT VERIFIED`; COM36 was not present in the current device inventory on 2026-11-23. No device was modified.
-- Individual per-API hardware checks, cycle counts and isolated memory measurements: NOT RUN.
-- Any project marker below is historical project-suite evidence from 2026-11-19, not current hardware verification.
-
-- Device: COM36, ESP32-S3 revision 0.2, configured at 240 MHz with 16 MB flash and 8 MB PSRAM.
-- Project marker: `GEOMARIS_ALL48_PASS` — 48 compiled root-test programs reported PASS.
-- This run exercises project test programs; it does not report a separately identified hardware test for every public API.
-- Archived tests outside the root CTest wiring are not covered by this result.
+Current revision API-level ESP32-S3 validation: **HW NOT VERIFIED**. The earlier project-level `GEOMARIS_ALL48_PASS` record does not establish current-source API-by-API coverage. No current per-API cycle, flash, RAM, or stack measurement is claimed.

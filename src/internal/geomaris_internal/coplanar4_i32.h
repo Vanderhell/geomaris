@@ -1,0 +1,11 @@
+#ifndef GEOMARIS_INTERNAL_COPLANAR4_I32_H
+#define GEOMARIS_INTERNAL_COPLANAR4_I32_H
+#include <stdbool.h>
+#include <stdint.h>
+/* True iff the four 3D integer points lie in one plane. Degenerate triples
+ * (including duplicates) define a zero-volume set and return true. */
+bool geomaris_coplanar4_i32(int32_t ax,int32_t ay,int32_t az,
+                      int32_t bx,int32_t by,int32_t bz,
+                      int32_t cx,int32_t cy,int32_t cz,
+                      int32_t dx,int32_t dy,int32_t dz);
+#endif

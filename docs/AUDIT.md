@@ -1,17 +1,28 @@
-# Geomaris Audit register
+# Geomaris audit register
 
-## Scope and current evidence
+## Scope and verified status
 
-- Project scope: Vectors, transforms, geometry and spatial predicates.
-- Implemented public declarations inventoried from `include/` and matched to `src/`: 93.
-- Candidate package assignments: 80; assignments are provisional and do not establish API equivalence.
-- Root CTest C sources: 69.
-- Direct-call scan: 53 root-test source, 50 preserved module-test source, 36 without a located direct call.
-- Overall readiness: imported for review; not release-ready.
+- Public callable API: **79 functions**. There are also three public value-type headers.
+- Direct test call inventory: **79/79** callable declarations are invoked by CTest-wired sources. Direct calls are not proof of exhaustive semantic coverage.
+- Prior source test preservation: all 72 archived root/excluded test programs mapped to current sources; 71 bodies are identical after namespace/include normalization, and the matrix scaling test was extended with the confirmed Release regression. A direct-coverage test and whole-object link test were added.
+- Production translation units: 94, including private support implementations.
+- Public namespace: `geomaris_`; public headers are installed from `include/geomaris/`. Shared support headers live under `src/internal/geomaris_internal/` and are not installed.
+- Normalized source-body comparison against the prior revision: 78/79 API bodies unchanged after symbol/include normalization. The single body change is `matrix3_scale_q`, documented below; an extra transitively exposed triangle API was also mapped.
+- Host matrix: GCC Debug/Release 154/154 each; Clang Debug/Release 154/154 each; MSVC Debug/Release 148/148 each (six optional wide-integer tests unavailable on MSVC).
+- Installed CMake package consumer: GCC Release, 1/1 PASS.
+- GCC ASan/UBSan and Clang sanitizers: NOT RUN because the local runtimes were unavailable; remote Actions has not yet run for this revision.
+- Current ESP32-S3 validation and per-API performance/memory measurement: **HW NOT VERIFIED / NOT MEASURED**.
 
-## Remaining audit work
+## Confirmed defects and corrections
 
-- Manually review test assertions, independent references, and boundary/error behavior for every API; a direct-call scan does not prove meaningful coverage.
-- Add direct tests for the 36 implemented APIs with no located root or preserved module-test call.
-- Add and execute an individually identifiable hardware check for every API before claiming per-primitive ESP32-S3 coverage.
-- Measure per-API performance, isolated library flash/RAM, and stack use before making performance or footprint claims.
+1. **MSVC Release signed scaling:** `matrix3_scale_q` failed the reproducer `value = INT16_MIN`, `factor_q = 1`, `frac_bits = 1`; it rejected the representable nearest-even result `-16384` after the previous unsigned-magnitude/sign path yielded an invalid positive intermediate in optimized Release. The implementation now divides the signed product by the positive power-of-two denominator and rounds from the signed remainder. `tests/matrix3_scale_q_test_scale.c` contains the exact regression plus exhaustive int16 values and deterministic cases.
+2. **Missing checked subtraction implementation:** `affine2_inverse_q` and `world_to_local2_q` referenced a helper declared but not defined in the library, causing unresolved symbols when those APIs were linked. A private C99 checked-subtraction helper now verifies limits before subtracting. Direct failure-preservation cases and the whole-object link test cover this dependency.
+3. **MSVC test target names:** the initial imported CMake target names exceeded Windows linker path limits and caused `LNK1104`. Product test target names now use short deterministic hashes; Debug and Release suites pass.
+
+## Remaining work
+
+- Run ASan and UBSan in an environment with supported runtimes; do not count missing runtime as a pass.
+- Review the mathematical contract, edge cases, and oracle independence of every API; current direct-call coverage is not a complete semantic audit.
+- Preserve and reconcile remaining historical test/source artifacts before removing them from the product repository.
+- Complete current ESP32-S3 validation and performance/memory measurement when authorized hardware is available.
+- Complete combined integration with all retained libraries, remote Actions validation, metadata review, and release acceptance.

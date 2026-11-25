@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(GeomarisConsumer LANGUAGES C)
+find_package(Geomaris CONFIG REQUIRED)
+add_executable(geomaris_consumer main.c)
+target_link_libraries(geomaris_consumer PRIVATE Geomaris::Geomaris)
+include(CTest)
+add_test(NAME installed_package_consumer COMMAND geomaris_consumer)

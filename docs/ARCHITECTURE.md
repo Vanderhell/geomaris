@@ -1,20 +1,24 @@
-# Geomaris Architecture and integration
+# Geomaris architecture and integration
 
-## Project layout
+## Product layout
 
-- `include/`: public C headers.
-- `src/`: staged implementation files linked by the static target.
-- `modules/`: preserved candidate packages and provenance, including source tests and historical hardware records when present.
-- `tests/`: tests registered by the root CMake configuration.
-- `catalog/modules.csv`: source-candidate mapping and artifact evidence.
+- `include/geomaris/`: self-contained public API and value-type headers.
+- `src/`: individually selectable C implementation units.
+- `src/internal/geomaris_internal/`: private shared representations and helpers; these headers are not installed.
+- `tests/`: registered host tests and external-package consumer checks.
+- `cmake/`: package configuration template.
 
-## CMake integration
+The static target is `Geomaris::Geomaris`. CMake defines the public C99 requirement on the library target, keeps strict warnings target-local, and installs an exported package for `find_package(Geomaris CONFIG REQUIRED)`. Tests are opt-in for consumers.
+
+## CMake use
 
 ```cmake
-add_subdirectory(path/to/geomaris)
-target_link_libraries(your_target PRIVATE geomaris)
+find_package(Geomaris CONFIG REQUIRED)
+target_link_libraries(app PRIVATE Geomaris::Geomaris)
 ```
 
-For selected-file integration, compile the corresponding `src/*.c` file(s) and add `include/` to the include path. Verify all transitive project dependencies and strict C99 compatibility for the selected subset; imported sources may still need dependency review.
+`add_subdirectory()` is supported. A consumer may compile selected `.c` files directly; each selected operation's private source dependencies must also be included.
 
-No operating-system service is required by the root library target. Check each selected primitive's implementation for allocation and stack requirements before embedded use.
+## Portability
+
+Public headers include their standard dependencies and use C linkage when included from C++. Product APIs retain C99-compatible fixed-width integer types. Compiler-extension oracle tests remain separate and optional.
