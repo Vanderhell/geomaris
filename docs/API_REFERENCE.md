@@ -420,9 +420,9 @@ This reference lists **79 callable declarations** in `include/geomaris/`. Repres
 
 - Header: `include/geomaris/geomaris_normalize_vector3.h`
 - Declaration: `bool geomaris_q_normalize_vector3_experiment(int32_t x,int32_t y,int32_t z,int32_t *x_q15,int32_t *y_q15,int32_t *z_q15);`
-- Header contract: No complete adjacent contract is stated; ranges, rounding, aliasing, and failure details must not be inferred from the symbol name.
+- Verified contract: Normalize an int32 3D vector to Q15 components (`component * 32768 / Euclidean norm`) using the existing nearest-even integer division helper and an integer-rounded norm. A zero vector, NULL output, or aliased output pointers fails before writing. Each component was within 0.501 raw Q15 codes of the independent long-double reference across the registered corpus; this is measured corpus accuracy, not a proven global bound. Nonzero inputs across the full int32 range were exercised, but complete exhaustive int32-domain validation is impossible.
 - Implementation: `src/q_normalize_vector3_experiment.c`
-- Direct CTest call sites: `tests/direct_api_smoke_missing.c`
+- Direct CTest call sites: `tests/direct_api_smoke_missing.c`, `tests/q_normalize_vector3_experiment_differential.c` (16,777,216 small-domain vectors, 343 boundary triples, 100,000 deterministic full-range vectors, failure preservation).
 - Current revision hardware test: `HW NOT VERIFIED`.
 
 ## `geomaris_orient2_exact_i32`

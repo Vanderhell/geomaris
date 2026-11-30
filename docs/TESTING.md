@@ -2,7 +2,7 @@
 
 ## Registered tests and API coverage
 
-`GEOMARIS_BUILD_TESTS=ON` registers a CTest executable for each public header, a combined C++98 public-header build, a whole-object link check, and the C tests under `tests/`. All **79/79 callable API declarations** in `include/geomaris/` have a direct call in a CTest-wired source. The original 72 test source bodies were preserved after include/namespace normalization; 71 are body-identical and the matrix scaling test adds the reproduced Release regression. One API direct-coverage test and a whole-object link test were added. Three historical tests under `tests/excluded/` remain preserved but are not registered by CTest. This syntactic count does not prove every semantic boundary or failure contract is covered.
+`GEOMARIS_BUILD_TESTS=ON` registers a CTest executable for each public header, a combined C++98 public-header build, a whole-object link check, and the C tests under `tests/`. All **79/79 callable API declarations** in `include/geomaris/` have a direct call in a CTest-wired source. The original 72 test source bodies were preserved after include/namespace normalization; 71 are body-identical and the matrix scaling test adds the reproduced Release regression. API direct-coverage tests, a whole-object link test, and the q-normalize-vector3 differential oracle are registered. Three historical tests under `tests/excluded/` remain preserved but are not registered by CTest. This syntactic count does not prove every semantic boundary or failure contract is covered.
 
 Release test checks remain active: CMake undefines `NDEBUG` for test targets (`-UNDEBUG` on GCC/Clang, `/UNDEBUG` on MSVC). The six optional wide-integer reference tests require `__int128`; they ran under GCC and Clang and were skipped for MSVC.
 
@@ -38,6 +38,8 @@ coverage.
 - GitHub Actions run [45689194975](https://github.com/Vanderhell/geomaris/actions/runs/45689194975) on commit `4127992075fdd8c9463b156cfe84f9fb98c6199b`: **BLOCKED BEFORE JOB START**. GitHub annotations cite failed recent account payments or a spending limit. No CI test steps executed, so this is not a code-test result.
 
 These results establish host build and test execution only. Independent contract and oracle review remains in progress.
+
+After registering `q_normalize_vector3_experiment_differential`, the source tree reconfigured to 156 tests. On the current code, GCC 16.1.0 WinLibs POSIX/UCRT strict C99 Release built successfully and the full CTest run passed **156/156** (30.50 seconds for the new exhaustive/differential normalization test; 42.95 seconds total). The new test includes 16,777,216 small-domain vectors, 343 boundary triples, 100,000 deterministic full-range vectors and invalid/aliased output preservation. This current result does not update the older Clang/MSVC or remote CI rows above; those configurations have not been rerun with this test.
 
 ## Hardware evidence
 
