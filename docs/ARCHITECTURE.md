@@ -6,6 +6,9 @@
 - `src/`: individually selectable C implementation units.
 - `src/internal/geomaris_internal/`: private shared representations and helpers; these headers are not installed.
 - `tests/`: registered host tests and external-package consumer checks.
+- `tests/oracle/legacy_modules/`: preserved original research module packages;
+  these snapshots are retained for provenance and are not part of production
+  targets or installation.
 - `cmake/`: package configuration template.
 
 The static target is `Geomaris::Geomaris`. CMake defines the public C99 requirement on the library target, keeps strict warnings target-local, and installs an exported package for `find_package(Geomaris CONFIG REQUIRED)`. Tests are opt-in for consumers.

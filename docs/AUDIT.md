@@ -6,6 +6,7 @@
 - Direct test call inventory: **79/79** callable declarations are invoked by CTest-wired sources. Direct calls are not proof of exhaustive semantic coverage.
 - Prior source test preservation: all 72 archived root/excluded test programs mapped to current sources; 71 bodies are identical after namespace/include normalization, and the matrix scaling test was extended with the confirmed Release regression. A direct-coverage test and whole-object link test were added.
 - Production translation units: 94, including private support implementations.
+- Original module archive: 80 packages and 313 files, retained under `tests/oracle/legacy_modules/` and hash-matched to PrimitiveCore's internal archive. These legacy package programs are not registered as CTest; current direct tests remain in `tests/` and `tests/excluded/`.
 - Public namespace: `geomaris_`; public headers are installed from `include/geomaris/`. Shared support headers live under `src/internal/geomaris_internal/` and are not installed.
 - Normalized source-body comparison against the prior revision: 78/79 API bodies unchanged after symbol/include normalization. The single body change is `matrix3_scale_q`, documented below; an extra transitively exposed triangle API was also mapped.
 - Host matrix: GCC Debug/Release 154/154 each; Clang Debug/Release 154/154 each; MSVC Debug/Release 148/148 each (six optional wide-integer tests unavailable on MSVC).
@@ -23,6 +24,6 @@
 
 - Run ASan and UBSan in an environment with supported runtimes; do not count missing runtime as a pass.
 - Review the mathematical contract, edge cases, and oracle independence of every API; current direct-call coverage is not a complete semantic audit.
-- Preserve and reconcile remaining historical test/source artifacts before removing them from the product repository.
+- Reconcile the preserved 80-package legacy archive against the successful research-candidate inventory; source relocation alone does not establish ownership or oracle execution against the current product implementation.
 - Complete current ESP32-S3 validation and performance/memory measurement when authorized hardware is available.
 - Complete combined integration with all retained libraries, remote Actions validation, metadata review, and release acceptance.

@@ -19,6 +19,13 @@ ctest --test-dir build-release -C Release --output-on-failure
 
 ## Current source revision results
 
+The original 80 module packages (313 files) are preserved under
+`tests/oracle/legacy_modules/` and copied byte-for-byte into PrimitiveCore's
+internal archive. They are archival evidence only and are not counted among
+the current 154 registered CTest entries. The separately maintained 72 root
+and excluded test programs described below remain the source of current CTest
+coverage.
+
 - GCC 16.1.0, WinLibs POSIX/UCRT, Debug: **154/154 PASS**.
 - GCC 16.1.0, WinLibs POSIX/UCRT, Release: **154/154 PASS**.
 - Clang 22.1.8 targeting `x86_64-w64-windows-gnu`, Debug: **154/154 PASS**.
