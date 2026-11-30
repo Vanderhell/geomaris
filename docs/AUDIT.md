@@ -6,7 +6,7 @@
 - Direct test call inventory: **79/79** callable declarations are invoked by CTest-wired sources. Direct calls are not proof of exhaustive semantic coverage.
 - Prior source test preservation: all 72 archived root/excluded test programs mapped to current sources; 71 bodies are identical after namespace/include normalization, and the matrix scaling test was extended with the confirmed Release regression. A direct-coverage test and whole-object link test were added.
 - Production translation units: 94, including private support implementations.
-- Original module archive: 80 packages and 313 files, retained under `tests/oracle/legacy_modules/` and hash-matched to PrimitiveCore's internal archive. These legacy package programs are not registered as CTest; current direct tests remain in `tests/` and `tests/excluded/`.
+- Original module archive: 80 packages and 313 files, retained under `tests/oracle/legacy_modules/`. These legacy package programs are not registered as CTest; current direct tests remain in `tests/` and `tests/excluded/`.
 - Public namespace: `geomaris_`; public headers are installed from `include/geomaris/`. Shared support headers live under `src/internal/geomaris_internal/` and are not installed.
 - Normalized source-body comparison against the prior revision: 78/79 API bodies unchanged after symbol/include normalization. The single body change is `matrix3_scale_q`, documented below; an extra transitively exposed triangle API was also mapped.
 - Host matrix: GCC Debug/Release 154/154 each; Clang Debug/Release 154/154 each; MSVC Debug/Release 148/148 each (six optional wide-integer tests unavailable on MSVC).
