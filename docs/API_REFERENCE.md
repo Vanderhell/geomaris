@@ -296,7 +296,7 @@ This reference lists **79 callable declarations** in `include/geomaris/`. Repres
 - Declaration: `bool geomaris_lut_linear_error_i32(const int32_t *samples, uint32_t count, uint64_t *numerator);`
 - Header contract: Max absolute sample deviation from endpoint line, numerator/(count-1). count 2..65536, uniformly spaced sample positions; output on success only.
 - Implementation: `src/lut_linear_error_i32.c`
-- Direct CTest call sites: `tests/direct_api_smoke_missing.c`
+- Direct CTest call sites: `tests/direct_api_smoke_missing.c`, `tests/geomaris_lut_linear_error_i32_differential.c`
 - Current revision hardware test: `HW NOT VERIFIED`.
 
 ## `geomaris_lut_merge_segments_u32`
