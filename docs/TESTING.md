@@ -21,7 +21,7 @@ ctest --test-dir build-release -C Release --output-on-failure
 
 The original 80 module packages (313 files) are preserved under
 `tests/oracle/legacy_modules/`. They are archival evidence only and are not counted among
-the current 154 registered CTest entries. The separately maintained 72 root
+the prior revision?s 154 registered CTest entries. The separately maintained 72 root
 and excluded test programs described below remain the source of current CTest
 coverage.
 
@@ -46,4 +46,4 @@ Current revision API-level ESP32-S3 validation: **HW NOT VERIFIED**. The earlier
 
 ## Linear lookup error differential coverage
 
-The direct geomaris_lut_linear_error_i32 test adds 100,000 fixed-seed full-int32 differential cases (sample counts 2..17), the maximum supported count of 65,536 with alternating INT32_MIN/INT32_MAX values, endpoint/extreme patterns, and invalid-pointer/count checks for unchanged output. The independent reference evaluates the same exact rational deviation in the rearranged form `(sample[i] - first) * span - (last - first) * i`; the result is compared exactly. GCC 16.1.0 strict C99 Release CTest passed. The complete current Release CTest suite passed 155/155.
+The direct geomaris_lut_linear_error_i32 test adds 100,000 fixed-seed full-int32 differential cases (sample counts 2..17), the maximum supported count of 65,536 with alternating INT32_MIN/INT32_MAX values, endpoint/extreme patterns, and invalid-pointer/count checks for unchanged output. The independent reference evaluates the exact rational deviation in the rearranged form `(sample[i] - first) * span - (last - first) * i`; results are compared exactly. GCC 16.1.0 strict C99 Release CTest passed 155/155. GitHub Actions run 46441895132 failed all nine jobs before any job step started; this run executed no tests and is NOT RUN remotely.
