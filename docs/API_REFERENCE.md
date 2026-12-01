@@ -281,12 +281,12 @@ This reference lists **79 callable declarations** in `include/geomaris/`. Repres
 - Direct CTest call sites: `tests/lens_radial_r2_q_test_implementation.c`
 - Current revision hardware test: `HW NOT VERIFIED`.
 
-## `geomaris_experiment_line_side_i32`
+## `geomaris_line_side_i32`
 
 - Header: `include/geomaris/geomaris_line_side_i32.h`
-- Declaration: `bool geomaris_experiment_line_side_i32(int32_t ax,int32_t ay,int32_t bx,int32_t by, int32_t px,int32_t py,int8_t *side);`
+- Declaration: `bool geomaris_line_side_i32(int32_t ax,int32_t ay,int32_t bx,int32_t by, int32_t px,int32_t py,int8_t *side);`
 - Header contract: Exact side of directed line A->B: +1 left, -1 right, 0 collinear. Degenerate A==B returns false and preserves side.
-- Implementation: `src/experiment_line_side_i32.c`
+- Implementation: `src/line_side_i32.c`
 - Direct CTest call sites: `tests/line_side_i32_test_line_side.c`
 - Current revision hardware test: `HW NOT VERIFIED`.
 
@@ -407,22 +407,22 @@ This reference lists **79 callable declarations** in `include/geomaris/`. Repres
 - Direct CTest call sites: `tests/direct_api_smoke_missing.c`
 - Current revision hardware test: `HW NOT VERIFIED`.
 
-## `geomaris_q_normalize_vector2_experiment`
+## `geomaris_q_normalize_vector2`
 
 - Header: `include/geomaris/geomaris_normalize_vector2.h`
-- Declaration: `bool geomaris_q_normalize_vector2_experiment(int32_t x,int32_t y,int32_t *x_q15,int32_t *y_q15);`
+- Declaration: `bool geomaris_q_normalize_vector2(int32_t x,int32_t y,int32_t *x_q15,int32_t *y_q15);`
 - Header contract: Normalize direction to signed Q15 raw values scaled by 32768.
-- Implementation: `src/q_normalize_vector2_experiment.c`
+- Implementation: `src/q_normalize_vector2.c`
 - Direct CTest call sites: `tests/direct_api_smoke_missing.c`
 - Current revision hardware test: `HW NOT VERIFIED`.
 
-## `geomaris_q_normalize_vector3_experiment`
+## `geomaris_q_normalize_vector3`
 
 - Header: `include/geomaris/geomaris_normalize_vector3.h`
-- Declaration: `bool geomaris_q_normalize_vector3_experiment(int32_t x,int32_t y,int32_t z,int32_t *x_q15,int32_t *y_q15,int32_t *z_q15);`
+- Declaration: `bool geomaris_q_normalize_vector3(int32_t x,int32_t y,int32_t z,int32_t *x_q15,int32_t *y_q15,int32_t *z_q15);`
 - Verified contract: Normalize an int32 3D vector to Q15 components (`component * 32768 / Euclidean norm`) using the existing nearest-even integer division helper and an integer-rounded norm. A zero vector, NULL output, or aliased output pointers fails before writing. Each component was within 0.501 raw Q15 codes of the independent long-double reference across the registered corpus; this is measured corpus accuracy, not a proven global bound. Nonzero inputs across the full int32 range were exercised, but complete exhaustive int32-domain validation is impossible.
-- Implementation: `src/q_normalize_vector3_experiment.c`
-- Direct CTest call sites: `tests/direct_api_smoke_missing.c`, `tests/q_normalize_vector3_experiment_differential.c` (16,777,216 small-domain vectors, 343 boundary triples, 100,000 deterministic full-range vectors, failure preservation).
+- Implementation: `src/q_normalize_vector3.c`
+- Direct CTest call sites: `tests/direct_api_smoke_missing.c`, `tests/q_normalize_vector3_differential.c` (16,777,216 small-domain vectors, 343 boundary triples, 100,000 deterministic full-range vectors, failure preservation).
 - Current revision hardware test: `HW NOT VERIFIED`.
 
 ## `geomaris_orient2_exact_i32`

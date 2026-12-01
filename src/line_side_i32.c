@@ -31,14 +31,9 @@ static bool line_side_impl(int32_t ax,int32_t ay,int32_t bx,int32_t by,
     return true;
 }
 
-bool geomaris_experiment_line_side_i32(int32_t ax, int32_t ay, int32_t bx, int32_t by,
+bool geomaris_line_side_i32(int32_t ax, int32_t ay, int32_t bx, int32_t by,
                                  int32_t px, int32_t py, int8_t *side)
 {
     return line_side_impl(ax, ay, bx, by, px, py, side);
 }
 
-bool geomaris_line_side_i32(int32_t ax, int32_t ay, int32_t bx, int32_t by,
-                      int32_t px, int32_t py, int8_t *side)
-{
-    return line_side_impl(ax, ay, bx, by, px, py, side);
-}

@@ -38,7 +38,7 @@ set(GEOMARIS_SOURCES
     src/classify_manhattan_small_i32.c
     src/coplanar4_i32.c
     src/cross_track_error_q.c
-    src/experiment_line_side_i32.c
+    src/line_side_i32.c
     src/feasible_intersection_i32.c
     src/geo_bbox_contains_q.c
     src/geo_bbox_overlap_q.c
@@ -82,8 +82,8 @@ set(GEOMARIS_SOURCES
     src/polygon_evenodd_contains_i32_line_side_support.c
     src/polygon_winding_number_i32.c
     src/polygon_winding_number_i32_line_side_support.c
-    src/q_normalize_vector2_experiment.c
-    src/q_normalize_vector3_experiment.c
+    src/q_normalize_vector2.c
+    src/q_normalize_vector3.c
     src/quat_angle_error_q.c
     src/quat_from_euler_q.c
     src/quat_integrate_gyro_q.c
@@ -217,7 +217,7 @@ if(GEOMARIS_BUILD_TESTS)
     set(test_target "geomaris_test_${test_hash}")
     add_executable("${test_target}" "${test_source}")
     target_link_libraries("${test_target}" PRIVATE Geomaris::Geomaris)
-    if(UNIX AND test_stem STREQUAL "q_normalize_vector3_experiment_differential")
+    if(UNIX AND test_stem STREQUAL "q_normalize_vector3_differential")
       target_link_libraries("${test_target}" PRIVATE m)
     endif()
     target_include_directories("${test_target}" PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/internal)

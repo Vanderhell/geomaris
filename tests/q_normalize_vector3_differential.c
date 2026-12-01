@@ -17,12 +17,12 @@ static int check_one(int32_t x, int32_t y, int32_t z)
     long double norm, expected_x, expected_y, expected_z, output_norm;
 
     if (x == 0 && y == 0 && z == 0) {
-        if (geomaris_q_normalize_vector3_experiment(x, y, z,
+        if (geomaris_q_normalize_vector3(x, y, z,
                                                     &out_x, &out_y, &out_z) ||
             out_x != 7 || out_y != 8 || out_z != 9) return 1;
         return 0;
     }
-    if (!geomaris_q_normalize_vector3_experiment(x, y, z,
+    if (!geomaris_q_normalize_vector3(x, y, z,
                                                  &out_x, &out_y, &out_z)) return 2;
 
     norm = sqrtl((long double)x * (long double)x +
@@ -107,15 +107,15 @@ int main(void)
         }
     }
 
-    CHECK(!geomaris_q_normalize_vector3_experiment(1, 2, 3, NULL, &b, &c));
+    CHECK(!geomaris_q_normalize_vector3(1, 2, 3, NULL, &b, &c));
     CHECK(b == 18 && c == 19);
-    CHECK(!geomaris_q_normalize_vector3_experiment(1, 2, 3, &a, NULL, &c));
+    CHECK(!geomaris_q_normalize_vector3(1, 2, 3, &a, NULL, &c));
     CHECK(a == 17 && c == 19);
-    CHECK(!geomaris_q_normalize_vector3_experiment(1, 2, 3, &a, &b, NULL));
+    CHECK(!geomaris_q_normalize_vector3(1, 2, 3, &a, &b, NULL));
     CHECK(a == 17 && b == 18);
-    CHECK(!geomaris_q_normalize_vector3_experiment(1, 2, 3, &a, &b, &b));
+    CHECK(!geomaris_q_normalize_vector3(1, 2, 3, &a, &b, &b));
     CHECK(a == 17 && b == 18);
 
-    puts("q_normalize_vector3_experiment: exhaustive 16,777,216 + 343 boundary + 100,000 seeded + failure preservation PASS");
+    puts("q_normalize_vector3: exhaustive 16,777,216 + 343 boundary + 100,000 seeded + failure preservation PASS");
     return 0;
 }

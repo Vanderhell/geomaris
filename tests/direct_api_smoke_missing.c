@@ -91,9 +91,9 @@ int main(void)
     CHECK(diagonal == 0);
     CHECK(geomaris_polygon_evenodd_contains_i32(square, 4, 5, 5, &inside) && inside);
     CHECK(geomaris_polygon_winding_number_i32(square, 4, 5, 5, &winding) && winding != 0);
-    CHECK(geomaris_q_normalize_vector2_experiment(1, 0, &qx, &qy));
+    CHECK(geomaris_q_normalize_vector2(1, 0, &qx, &qy));
     CHECK(qx > 32000 && qy == 0);
-    CHECK(geomaris_q_normalize_vector3_experiment(1, 0, 0, &qx, &qy, &qz));
+    CHECK(geomaris_q_normalize_vector3(1, 0, 0, &qx, &qy, &qz));
     CHECK(qx > 32000 && qy == 0 && qz == 0);
     CHECK(geomaris_sector_distance_u32(0, UINT32_MAX) == 1);
     CHECK(geomaris_triangle_centroid_i32(0, 0, 3, 0, 0, 3, &cx, &cy));

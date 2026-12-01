@@ -39,7 +39,7 @@ coverage.
 
 These results establish host build and test execution only. Independent contract and oracle review remains in progress.
 
-After registering `q_normalize_vector3_experiment_differential`, the source tree reconfigured to 156 tests. On the current code, GCC 16.1.0 WinLibs POSIX/UCRT strict C99 Release built successfully and the full CTest run passed **156/156** (30.50 seconds for the new exhaustive/differential normalization test; 42.95 seconds total). The new test includes 16,777,216 small-domain vectors, 343 boundary triples, 100,000 deterministic full-range vectors and invalid/aliased output preservation. This current result does not update the older Clang/MSVC or remote CI rows above; those configurations have not been rerun with this test.
+After registering `q_normalize_vector3_differential`, the source tree reconfigured to 156 tests. On the current code, GCC 16.1.0 WinLibs POSIX/UCRT strict C99 Release built successfully and the full CTest run passed **156/156** (30.50 seconds for the new exhaustive/differential normalization test; 42.95 seconds total). The new test includes 16,777,216 small-domain vectors, 343 boundary triples, 100,000 deterministic full-range vectors and invalid/aliased output preservation. This current result does not update the older Clang/MSVC or remote CI rows above; those configurations have not been rerun with this test.
 
 ## Hardware evidence
 
@@ -49,3 +49,7 @@ Current revision API-level ESP32-S3 validation: **HW NOT VERIFIED**. The earlier
 ## Linear lookup error differential coverage
 
 The direct geomaris_lut_linear_error_i32 test adds 100,000 fixed-seed full-int32 differential cases (sample counts 2..17), the maximum supported count of 65,536 with alternating INT32_MIN/INT32_MAX values, endpoint/extreme patterns, and invalid-pointer/count checks for unchanged output. The independent reference evaluates the exact rational deviation in the rearranged form `(sample[i] - first) * span - (last - first) * i`; results are compared exactly. GCC 16.1.0 strict C99 Release CTest passed 155/155. GitHub Actions run 46441895132 failed all nine jobs before any job step started; this run executed no tests and is NOT RUN remotely.
+
+## Current API naming migration
+
+Three public APIs were renamed to remove historical experiment labels; source algorithms were preserved. Current MSVC 19.42.34444.0, Visual Studio 2022 x64, strict warnings: Debug **150/150 CTest PASS**, Release **150/150 CTest PASS**. This includes the preserved 16,777,216-case small-domain vector-normalization test.

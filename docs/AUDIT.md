@@ -27,3 +27,7 @@
 - Reconcile the preserved 80-package legacy archive against the successful research-candidate inventory; source relocation alone does not establish ownership or oracle execution against the current product implementation.
 - Complete current ESP32-S3 validation and performance/memory measurement when authorized hardware is available.
 - Complete combined integration with all retained libraries, remote Actions validation, metadata review, and release acceptance.
+
+## Product naming migration
+
+The line-side and vector-normalization public APIs now use product names without research-state suffixes. The line-side source previously defined both the experiment entry point and the already-used `geomaris_line_side_i32` support symbol with identical bodies; after migration these names converged, so the duplicate wrapper was removed and the existing shared implementation symbol remains. MSVC Debug and Release validation each passed all 150 registered tests. No mathematical implementation was changed.
