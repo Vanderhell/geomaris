@@ -20,3 +20,9 @@ Use a separate build directory with CMAKE_BUILD_TYPE=Release for optimized valid
 The matrix scaling regression checks the exact INT16_MIN case, all int16 inputs, deterministic additional vectors, and output behavior on invalid parameters. Public API test counts do not imply exhaustive semantic coverage.
 
 ASan and UBSan: NOT RUN. ESP32-S3 API-level validation: HW NOT VERIFIED. Per-API cycles and isolated flash, static RAM, and stack: NOT MEASURED.
+
+## Feasible interval intersection
+
+The direct test now includes the public header and uses Release-active checks. It covers the 2,401 small-domain interval combinations, endpoint and full-range cases, disjoint/invalid intervals, aliased or NULL outputs, output preservation and 200,000 deterministic full-width interval pairs. The reference computes `max(lower bounds)` and `min(upper bounds)` independently; valid intersections are also checked for operand-order symmetry. Generated signed inputs avoid implementation-defined narrowing.
+
+On this test revision the direct test compiled with strict C99 warnings and passed GCC 16.1.0 and Clang 22.1.8 Debug/Release (`NDEBUG`). Full CTest and MSVC were not rerun for this test-only change. Production code was unchanged.
