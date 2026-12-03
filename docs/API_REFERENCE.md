@@ -44,7 +44,8 @@ This reference lists **79 callable declarations** in `include/geomaris/`. Repres
 - Declaration: `bool geomaris_affine2_compose_q(const geomaris_matrix2_q *outer_matrix, const int32_t outer_translation[2], const geomaris_matrix2_q *inner_matrix, const int32_t inner_translation[2], unsigned fractional_bits, geomaris_matrix2_q *output_matrix, int32_t output_translation[2]);`
 - Header contract: No complete adjacent contract is stated; ranges, rounding, aliasing, and failure details must not be inferred from the symbol name.
 - Implementation: `src/affine2_compose_q.c`
-- Direct CTest call sites: `tests/direct_api_smoke_missing.c`
+- Direct CTest call sites: `tests/direct_api_smoke_missing.c`, `tests/triangle_centroid_i32_test.c`
+- Validation: 100,000 fixed-seed full-width coordinate tuples against an independent int64 nearest-third reference; endpoint combinations, null/aliased pointer rejection, output preservation, and vertex-range invariants. GCC Debug/Release targeted CTest PASS.
 - Current revision hardware test: `HW NOT VERIFIED`.
 
 ## `geomaris_affine2_inverse_q`
@@ -621,6 +622,7 @@ This reference lists **79 callable declarations** in `include/geomaris/`. Repres
 - Header contract: Closed edge-aware point-in-triangle test; false on degenerate triangles or a null result pointer. The result is written only on success.
 - Implementation: `src/triangle_contains_edgeaware_support.c`
 - Direct CTest call sites: `tests/triangle_contains_edgeaware_i32_test.c`
+- Validation: 100,000 fixed-seed differential cases against an independent int64 cross-product reference on bounded coordinates; winding reversal, inclusive edges, full-width endpoint vectors, degenerate rejection, null handling, and output preservation. GCC Debug/Release targeted CTest PASS.
 - Current revision hardware test: `HW NOT VERIFIED`.
 
 ## `geomaris_vector_angle2_q`
