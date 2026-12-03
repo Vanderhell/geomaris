@@ -469,7 +469,7 @@ This reference lists **79 callable declarations** in `include/geomaris/`. Repres
 - Header contract: Even-odd fill rule for a caller-owned vertex array. Requires at least three vertices and non-null array/result. A query exactly on a polygon edge or vertex is rejected; the output is written only on success.
 - Implementation: `src/polygon_evenodd_contains_i32.c`
 - Direct CTest call sites: `tests/direct_api_smoke_missing.c`, `tests/polygon_membership_test.c`
-- Validation: 100,000 fixed-seed rectangle queries compared with an independent strict-bounds reference; includes reverse winding, edge/vertex rejection and output preservation. GCC Debug/Release targeted CTest PASS.
+- Validation: 100,000 fixed-seed rectangle queries plus 100,000 seeded small-coordinate polygon paths (including concave and self-intersecting paths), checked against an independent int64 cross-product/horizontal-ray reference; includes reverse winding, edge/vertex rejection and output preservation. GCC Debug/Release targeted CTest PASS.
 - Current revision hardware test: `HW NOT VERIFIED`.
 
 ## `geomaris_polygon_winding_number_i32`
@@ -479,7 +479,7 @@ This reference lists **79 callable declarations** in `include/geomaris/`. Repres
 - Header contract: Signed winding count for a caller-owned vertex array. Requires at least three vertices, at most `INT32_MAX` vertices, and non-null array/result. A query exactly on a polygon edge or vertex is rejected; the output is written only on success.
 - Implementation: `src/polygon_winding_number_i32.c`
 - Direct CTest call sites: `tests/direct_api_smoke_missing.c`, `tests/polygon_membership_test.c`
-- Validation: 100,000 fixed-seed rectangle queries compared with an independent expected winding reference; includes reversed orientation, edge/vertex rejection, invalid length and output preservation. GCC Debug/Release targeted CTest PASS.
+- Validation: 100,000 fixed-seed rectangle queries plus 100,000 seeded small-coordinate polygon paths (including concave and self-intersecting paths), checked against an independent int64 cross-product/horizontal-ray reference; includes reversed orientation, edge/vertex rejection, invalid length and output preservation. GCC Debug/Release targeted CTest PASS.
 - Current revision hardware test: `HW NOT VERIFIED`.
 
 ## `geomaris_quat_angle_error_q`
