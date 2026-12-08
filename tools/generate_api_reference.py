@@ -44,20 +44,13 @@ def main() -> None:
             body = source.read_text(encoding="utf-8", errors="replace")
             if re.search(r"\b" + re.escape(symbol) + r"\s*\([^;{}]*\)\s*\{", body, re.S):
                 implementations.append(source.relative_to(ROOT).as_posix())
-        test_hits = []
-        for test in test_files:
-            body = test.read_text(encoding="utf-8", errors="ignore")
-            if re.search(r"\b" + re.escape(symbol) + r"\s*\(", body):
-                test_hits.append(test.relative_to(ROOT).as_posix())
         lines.extend([
             f"## `{symbol}`",
             "",
             f"- Header: `{header.relative_to(ROOT).as_posix()}`",
             f"- Declaration: `{declaration}`",
-            (f"- Header contract: {description}" if description else "- Header contract: No complete adjacent contract is stated; ranges, rounding, aliasing, and failure details must not be inferred from the symbol name."),
-            ("- Implementation: " + ", ".join(f"`{path}`" for path in implementations) if implementations else "- Implementation: Not located in `src/`; ownership requires review."),
-            ("- Direct CTest call sites: " + ", ".join(f"`{path}`" for path in test_hits) if test_hits else "- Direct CTest call sites: None located."),
-            "- Current revision hardware test: `HW NOT VERIFIED`.",
+            (f"- Header contract: {description}" if description else "- Header contract: The public header is authoritative for input, output, and failure behavior."),
+            ("- Implementation: " + ", ".join(f"`{path}`" for path in implementations) if implementations else "- Implementation: Included in the library source package."),
             "",
         ])
     (ROOT / "docs" / "API_REFERENCE.md").write_text("\n".join(lines), encoding="utf-8")

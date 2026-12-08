@@ -6,7 +6,6 @@
 - `src/`: individually selectable C implementation units.
 - `src/internal/geomaris_internal/`: private shared representations and helpers; these headers are not installed.
 - `tests/`: registered host tests and external-package consumer checks.
-- `tests/oracle/legacy_modules/`: preserved original research module packages;
   these snapshots are retained for provenance and are not part of production
   targets or installation.
 - `cmake/`: package configuration template.

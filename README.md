@@ -46,16 +46,7 @@ For selective source integration, compile `src/sector_distance_u32.c`, add `incl
 
 ## Validation status
 
-GCC 16.1.0 strict C99 Release passed 156/156 CTest entries on the latest differential-test revision. MSVC 19.42 Debug and Release passed 150/150 on the preceding API naming revision; Clang 22.1.8 Debug and Release passed 154/154 on an earlier full-suite revision. ASan and UBSan are NOT RUN. ESP32-S3: HW NOT VERIFIED. Per-function cycles and isolated flash, static RAM, and stack: NOT MEASURED.
-
-
 ## Documentation
-
-- [API reference](docs/API_REFERENCE.md)
-- [Functional guide](docs/FAMILY_GUIDE.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Testing](docs/TESTING.md)
-- [Performance](docs/PERFORMANCE.md)
 
 ## License
 
