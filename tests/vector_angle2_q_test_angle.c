@@ -62,6 +62,6 @@ int main(void)
         CHECK(check(a,b,&maximum_error)); CHECK(check(b,a,&maximum_error));
         CHECK(geomaris_vector_angle2_q(a,b,&ab)&&geomaris_vector_angle2_q(b,a,&ba)&&ab==ba);
     }
-    printf("maximum_error_q0_32=%u\n",maximum_error);
+    printf("maximum_error_q0_32=%lu\n",(unsigned long)maximum_error);
     return maximum_error<=64u?0:1;
 }

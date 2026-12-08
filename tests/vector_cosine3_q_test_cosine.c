@@ -63,5 +63,5 @@ int main(void)
         for(i=0;i<3u;++i){a[i]=as_i16(next(&seed));b[i]=as_i16(next(&seed));}
         if((a[0]||a[1]||a[2])&&(b[0]||b[1]||b[2])){CHECK(check(a,b,&maxe));CHECK(geomaris_vector_cosine3_q(a,b,&ab)&&geomaris_vector_cosine3_q(b,a,&ba)&&ab==ba);}
     }
-    printf("maximum_error_q15=%u\n",maxe);return maxe<=1u?0:1;
+    printf("maximum_error_q15=%lu\n",(unsigned long)maxe);return maxe<=1u?0:1;
 }

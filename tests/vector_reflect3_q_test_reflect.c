@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #define CHECK(c) do { if (!(c)) return __LINE__; } while (0)
-__extension__ typedef __int128 int128_t;
+typedef int64_t int128_t;
 static uint32_t next(uint32_t *s){*s=*s*UINT32_C(1664525)+UINT32_C(1013904223);return *s;}
 static int16_t as_i16(uint32_t x){int32_t v=(int32_t)(x&UINT32_C(0xffff));if(v>=32768)v-=65536;return (int16_t)v;}
 static uint64_t round_even(uint64_t n,uint64_t d){uint64_t q=n/d,r=n%d;if(r>d-r||(r==d-r&&(q&1u)))++q;return q;}

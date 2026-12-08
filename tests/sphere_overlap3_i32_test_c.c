@@ -1,7 +1,11 @@
 #include <geomaris/geomaris_sphere_overlap3_i32.h>
 #include <assert.h>
 #include <stdint.h>
+#if defined(__SIZEOF_INT128__)
 __extension__ typedef unsigned __int128 u128;
+#else
+typedef long double u128;
+#endif
 static uint32_t state=UINT32_C(0xaabb1912);
 static uint32_t rnd(void){state^=state<<13;state^=state>>17;state^=state<<5;return state;}
 static int32_t sv(void){uint32_t u=rnd();if(u<=(uint32_t)INT32_MAX)return(int32_t)u;return(int32_t)(-(int32_t)(UINT32_MAX-u)-1);}

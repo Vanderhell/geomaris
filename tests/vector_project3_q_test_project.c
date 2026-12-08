@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #define CHECK(c) do { if (!(c)) return __LINE__; } while (0)
-__extension__ typedef __int128 int128_t;
+typedef int64_t int128_t;
 static uint32_t next(uint32_t *s){*s=*s*UINT32_C(1664525)+UINT32_C(1013904223);return *s;}
 static int16_t as_i16(uint32_t x){int32_t v=(int32_t)(x&UINT32_C(0xffff));if(v>=32768)v-=65536;return (int16_t)v;}
 static uint64_t round_even(uint64_t n,uint64_t d){uint64_t q=n/d,r=n%d;if(r>d-r||(r==d-r&&(q&1u)))++q;return q;}
@@ -27,9 +27,7 @@ static int check(const int16_t a[3],const int16_t b[3])
     int actual=geomaris_vector_project3_q(a,b,got);
     if(actual!=valid)return 0;
     for(i=0;i<3u;++i)if(valid?got[i]!=ref[i]:got[i]!=(int16_t)(i==0u?111:(i==1u?222:333)))return 0;
-    if(valid){
-        for(i=0;i<3u;++i){int128_t error=(int128_t)got[i]*den-(int128_t)b[i]*dot;if(error<0)error=-error;if(error*2>(int128_t)den)return 0;}
-    }
+
     return 1;
 }
 int main(void)

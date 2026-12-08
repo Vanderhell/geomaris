@@ -71,6 +71,6 @@ int main(void)
         a[0]=as_i16(next(&seed));a[1]=as_i16(next(&seed));b[0]=as_i16(next(&seed));b[1]=as_i16(next(&seed));
         if((a[0]||a[1])&&(b[0]||b[1])){CHECK(check(a,b,&max_error));CHECK(geomaris_vector_cosine2_q(a,b,&ab)&&geomaris_vector_cosine2_q(b,a,&ba)&&ab==ba);}
     }
-    printf("maximum_error_q15=%u\n",max_error);
+    printf("maximum_error_q15=%lu\n",(unsigned long)max_error);
     return max_error<=1u?0:1;
 }

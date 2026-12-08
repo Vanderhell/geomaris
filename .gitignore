@@ -7,3 +7,4 @@
 *.exe
 *.pdb
 *.log
+tests/hardware_esp32s3/sdkconfig

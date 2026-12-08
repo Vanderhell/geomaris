@@ -66,12 +66,21 @@ int main(void)
     int32_t a = 17, b = 18, c = 19;
     int code;
 
+#ifdef GEOMARIS_EMBEDDED_TEST
+    for (i = 0u; i < 24u; ++i) {
+        int32_t x;
+        for (j = 0u; j < 24u; ++j) {
+            for (k = 0u; k < 24u; ++k) {
+                x = (int32_t)i - 12;
+                code = check_one(x, (int32_t)j - 12, (int32_t)k - 12);
+#else
     for (i = 0u; i < 256u; ++i) {
         int32_t x;
         for (j = 0u; j < 256u; ++j) {
             for (k = 0u; k < 256u; ++k) {
                 x = (int32_t)i - 128;
                 code = check_one(x, (int32_t)j - 128, (int32_t)k - 128);
+#endif
                 if (code != 0) {
                     fprintf(stderr, "small domain failure (%ld,%ld,%ld), code %d\n",
                             (long)x, (long)((int32_t)j - 128),
@@ -116,6 +125,6 @@ int main(void)
     CHECK(!geomaris_q_normalize_vector3(1, 2, 3, &a, &b, &b));
     CHECK(a == 17 && b == 18);
 
-    puts("q_normalize_vector3: exhaustive 16,777,216 + 343 boundary + 100,000 seeded + failure preservation PASS");
+    puts("q_normalize_vector3: reduced exhaustive + 343 boundary + 100,000 seeded + failure preservation PASS");
     return 0;
 }

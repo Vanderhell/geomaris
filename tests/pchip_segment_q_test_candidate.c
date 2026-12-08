@@ -22,7 +22,7 @@ int main(void){int n=0,maxerr=0,nonmono=0,outside=0;int16_t out;
   for(uint32_t t=0;t<=65536;t++){
    assert(geomaris_pchip_segment_q(y[0],y[1],y[2],y[3],t,&out));
    if(out<(y[1]<y[2]?y[1]:y[2])||out>(y[1]>y[2]?y[1]:y[2]))outside++;
-   if(t && (up?out<prev:out>prev)){if(nonmono==0)printf("first nonmonotone: y=%d,%d,%d,%d t=%u prev=%d out=%d\n",y[0],y[1],y[2],y[3],t,prev,out);nonmono++;}
+   if(t && (up?out<prev:out>prev)){if(nonmono==0)printf("first nonmonotone: y=%d,%d,%d,%d t=%u prev=%d out=%d\n",y[0],y[1],y[2],y[3],(unsigned)t,prev,out);nonmono++;}
    if(t==0)assert(out==y[1]);
    if(t==65536)assert(out==y[2]);
    prev=out;n++;
