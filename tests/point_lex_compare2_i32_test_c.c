@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_point_lex_compare2_i32.h"
+#include <geomaris/geomaris_point_lex_compare2_i32.h>
 #include <assert.h>
 #include <stdint.h>
 typedef struct{int32_t x,y;}point;

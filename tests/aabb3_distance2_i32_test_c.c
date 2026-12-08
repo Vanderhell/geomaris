@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_aabb3_distance2_i32.h"
+#include <geomaris/geomaris_aabb3_distance2_i32.h>
 #include <assert.h>
 #include <stdint.h>
 static uint32_t state=UINT32_C(0xaabb1019);

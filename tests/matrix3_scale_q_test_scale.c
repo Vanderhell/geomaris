@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_matrix3_scale_q.h"
+#include <geomaris/geomaris_matrix3_scale_q.h>
 #include <limits.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -26,19 +26,18 @@ static int16_t as_i16(uint32_t x)
 static int64_t oracle_one(int16_t value, int32_t factor, uint8_t frac)
 {
     const int64_t product = (int64_t)value * factor;
-    const int negative = product < 0;
-    const uint64_t magnitude = negative
-        ? (uint64_t)(-(product + 1)) + UINT64_C(1)
-        : (uint64_t)product;
-    uint64_t quotient = magnitude >> frac;
-    if (frac != 0u) {
-        const uint64_t mask = (UINT64_C(1) << frac) - UINT64_C(1);
-        const uint64_t remainder = magnitude & mask;
-        const uint64_t half = UINT64_C(1) << (frac - 1u);
-        if (remainder > half || (remainder == half && (quotient & UINT64_C(1)) != 0u))
-            ++quotient;
+    const int64_t denominator = INT64_C(1) << frac;
+    int64_t quotient = product / denominator;
+    const int64_t remainder = product % denominator;
+    const int64_t remainder_magnitude = remainder < 0 ? -remainder : remainder;
+    const int round_up = remainder_magnitude > denominator / 2 ||
+        (denominator % 2 == 0 && remainder_magnitude == denominator / 2 &&
+         quotient % 2 != 0);
+
+    if (round_up) {
+        quotient += product < 0 ? -1 : 1;
     }
-    return negative ? -(int64_t)quotient : (int64_t)quotient;
+    return quotient;
 }
 
 static int oracle(const geomaris_matrix3_q15 *a, int32_t factor, uint8_t frac, geomaris_matrix3_q15 *out)

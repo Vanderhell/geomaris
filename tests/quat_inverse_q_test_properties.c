@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_quat_inverse_q.h"
+#include <geomaris/geomaris_quat_inverse_q.h>
 
 #include <limits.h>
 #include <stddef.h>

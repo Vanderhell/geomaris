@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_coplanar4_i32.h"
+#include <geomaris/geomaris_coplanar4_i32.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -18,4 +18,3 @@ int main(void){int32_t p[27][3],i,j,k,l;unsigned long n=0;for(i=0;i<27;++i){p[i]
  for(i=0;i<27;++i)for(j=0;j<27;++j)for(k=0;k<27;++k)for(l=0;l<27;++l){int32_t *a=p[i],*b=p[j],*c=p[k],*d=p[l];bool got=geomaris_coplanar4_i32(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2],d[0],d[1],d[2]);assert(got==(bool)ref(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2],d[0],d[1],d[2]));++n;}
  for(i=0;i<100000;++i){int32_t q[12];for(j=0;j<12;++j)q[j]=si(rng());assert(geomaris_coplanar4_i32(q[0],q[1],q[2],q[3],q[4],q[5],q[6],q[7],q[8],q[9],q[10],q[11])==(bool)ref(q[0],q[1],q[2],q[3],q[4],q[5],q[6],q[7],q[8],q[9],q[10],q[11]));}
  printf("PASS: %lu exhaustive grid + 100000 seeded full-int32 oracle cases\\n",n);return 0;}
-

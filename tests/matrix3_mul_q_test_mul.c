@@ -1,5 +1,5 @@
-#include "geomaris/geomaris_matrix3_mul_q.h"
-#include "geomaris/geomaris_matrix3_vector_q.h"
+#include <geomaris/geomaris_matrix3_mul_q.h>
+#include <geomaris/geomaris_matrix3_vector_q.h>
 #include <limits.h>
 #include <stddef.h>
 #include <stdint.h>

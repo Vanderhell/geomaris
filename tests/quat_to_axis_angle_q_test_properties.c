@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_quat_to_axis_angle_q.h"
+#include <geomaris/geomaris_quat_to_axis_angle_q.h>
 
 #include <stddef.h>
 #include <stdint.h>

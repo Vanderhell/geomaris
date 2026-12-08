@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_pchip_segment_q.h"
+#include <geomaris/geomaris_pchip_segment_q.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>

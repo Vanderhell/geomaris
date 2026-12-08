@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_quat_angle_error_q.h"
+#include <geomaris/geomaris_quat_angle_error_q.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>

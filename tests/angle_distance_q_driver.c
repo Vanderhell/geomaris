@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_angle_distance_q.h"
+#include <geomaris/geomaris_angle_distance_q.h>
 
 #include <inttypes.h>
 #include <stdint.h>

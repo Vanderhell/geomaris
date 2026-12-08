@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "geomaris/geomaris_binary_bbox_update_i32.h"
+#include <geomaris/geomaris_binary_bbox_update_i32.h>
 #include <limits.h>
 #include <stdint.h>
 #include <stdio.h>

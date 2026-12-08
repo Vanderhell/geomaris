@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "geomaris/geomaris_barycentric_interp_triangle_q.h"
+#include <geomaris/geomaris_barycentric_interp_triangle_q.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>

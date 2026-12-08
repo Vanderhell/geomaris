@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_vector_cosine2_q.h"
+#include <geomaris/geomaris_vector_cosine2_q.h>
 #include <limits.h>
 #include <math.h>
 #include <stddef.h>

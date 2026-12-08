@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_triangle_contains_edgeaware_i32.h"
+#include <geomaris/geomaris_triangle_contains_edgeaware_i32.h>
 
 #include <stdint.h>
 

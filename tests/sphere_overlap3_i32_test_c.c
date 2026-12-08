@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_sphere_overlap3_i32.h"
+#include <geomaris/geomaris_sphere_overlap3_i32.h>
 #include <assert.h>
 #include <stdint.h>
 __extension__ typedef unsigned __int128 u128;

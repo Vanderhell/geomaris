@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_triangle_centroid_i32.h"
+#include <geomaris/geomaris_triangle_centroid_i32.h>
 
 #include <stdint.h>
 

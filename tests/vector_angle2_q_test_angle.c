@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_vector_angle2_q.h"
+#include <geomaris/geomaris_vector_angle2_q.h>
 #include <limits.h>
 #include <stddef.h>
 #include <stdint.h>

@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_classify_manhattan_small_i32.h"
+#include <geomaris/geomaris_classify_manhattan_small_i32.h>
 
 #include <stddef.h>
 #include <stdint.h>

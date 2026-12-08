@@ -1,6 +1,6 @@
-#include "geomaris/geomaris_point_i32.h"
-#include "geomaris/geomaris_polygon_evenodd_contains_i32.h"
-#include "geomaris/geomaris_polygon_winding_number_i32.h"
+#include <geomaris/geomaris_point_i32.h>
+#include <geomaris/geomaris_polygon_evenodd_contains_i32.h>
+#include <geomaris/geomaris_polygon_winding_number_i32.h>
 
 #include <stddef.h>
 #include <stdint.h>

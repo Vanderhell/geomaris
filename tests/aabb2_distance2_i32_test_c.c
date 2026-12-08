@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_aabb2_distance2_i32.h"
+#include <geomaris/geomaris_aabb2_distance2_i32.h>
 #include <assert.h>
 #include <stdint.h>
 

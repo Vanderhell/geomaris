@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_rotation_matrix3_compose_q.h"
+﻿#include <geomaris/geomaris_rotation_matrix3_compose_q.h>
 #include <inttypes.h>
 #include <stdio.h>
 int main(void){geomaris_matrix3_q a,b;while(1){int n=scanf("%" SCNd32 " %" SCNd32 " %" SCNd32 " %" SCNd32 " %" SCNd32 " %" SCNd32 " %" SCNd32 " %" SCNd32 " %" SCNd32,&a.element[0],&a.element[1],&a.element[2],&a.element[3],&a.element[4],&a.element[5],&a.element[6],&a.element[7],&a.element[8]);if(n!=9)break;n=scanf("%" SCNd32 " %" SCNd32 " %" SCNd32 " %" SCNd32 " %" SCNd32 " %" SCNd32 " %" SCNd32 " %" SCNd32 " %" SCNd32,&b.element[0],&b.element[1],&b.element[2],&b.element[3],&b.element[4],&b.element[5],&b.element[6],&b.element[7],&b.element[8]);if(n!=9)return 3;geomaris_matrix3_q o;if(geomaris_rotation_matrix3_compose_q(&a,&b,&o)){printf("1");for(unsigned i=0;i<9;i++)printf(" %d",o.element[i]);puts("");}else puts("0");}return 0;}

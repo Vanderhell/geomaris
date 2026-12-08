@@ -1,4 +1,4 @@
-#include "geomaris_internal/geomaris_rotation_matrix3_from_quat_q.h"
+﻿#include <geomaris/geomaris_rotation_matrix3_from_quat_q.h>
 
 #include <stddef.h>
 #include <stdint.h>

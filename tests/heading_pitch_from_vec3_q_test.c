@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_heading_pitch_from_vec3_q.h"
+#include <geomaris/geomaris_heading_pitch_from_vec3_q.h>
 #include <stddef.h>
 #include <stdint.h>
 #define ONE INT32_C(1073741824)

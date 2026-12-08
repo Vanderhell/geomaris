@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "geomaris/geomaris_area2_signed_i32.h"
+#include <geomaris/geomaris_area2_signed_i32.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>

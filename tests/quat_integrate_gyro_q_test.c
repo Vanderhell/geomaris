@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_quat_integrate_gyro_q.h"
+#include <geomaris/geomaris_quat_integrate_gyro_q.h>
 #include <stddef.h>
 #include <stdint.h>
 #define ONE INT32_C(1073741824)

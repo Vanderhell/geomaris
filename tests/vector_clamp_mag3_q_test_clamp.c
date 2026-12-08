@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include "geomaris/geomaris_vector_clamp_mag3_q.h"
+#include <geomaris/geomaris_vector_clamp_mag3_q.h>
 #include <limits.h>
 #include <math.h>
 #include <stdint.h>

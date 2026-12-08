@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_integer_line_interp_step_i32.h"
+#include <geomaris/geomaris_integer_line_interp_step_i32.h>
 #include <stdint.h>
 
 static int same_state(const geomaris_integer_line_interp_state_i32 *a,

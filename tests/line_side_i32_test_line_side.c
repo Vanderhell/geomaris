@@ -1,4 +1,4 @@
-#include "geomaris/geomaris_line_side_i32.h"
+#include <geomaris/geomaris_line_side_i32.h>
 #include <assert.h>
 #include <stdint.h>
 int main(void)
