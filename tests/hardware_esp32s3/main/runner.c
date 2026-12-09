@@ -1,5 +1,12 @@
+﻿void hw_trace_dump(void);
 #include <stdio.h>
 #include <stddef.h>
+#include <stdint.h>
+#include "geomaris/geomaris_vector_angle3_q.h"
+#include "geomaris/geomaris_matrix3_scale_q.h"
+#include "geomaris/geomaris_matrix3_transpose_q.h"
+#include "geomaris/geomaris_vector_clamp_mag3_q.h"
+#include "geomaris/geomaris_vector_cosine3_q.h"
 typedef int (*hw_test_fn)(void);
 typedef struct { const char *name; hw_test_fn run; } hw_test_case;
 int hw_test_0(void);
@@ -186,13 +193,55 @@ static const hw_test_case tests[] = {
 };
 void app_main(void) {
   unsigned passed=0u;
+  unsigned skipped=0u;
   const unsigned total=(unsigned)(sizeof(tests)/sizeof(tests[0]));
   printf("HW_RUNNING|total=%u\n",total);
   for(unsigned i=0u;i<total;++i){
+#ifdef HW_PROFILE_MODE
+    /* Its exhaustive Cartesian sweep is retained in the regular HW suite;
+       use a bounded deterministic sample for profiling. */
+    if(i==24u || i==25u || i==50u || i==51u || i==53u){++skipped;continue;}
+#endif
     const int rc=tests[i].run();
     if(rc==0){++passed;printf("HW_TEST_PASS|index=%u|test=%s\n",i+1u,tests[i].name);}
     else printf("HW_FAIL|index=%u|test=%s|rc=%d\n",i+1u,tests[i].name,rc);
   }
-  if(passed==total) printf("GEOMARIS_HW_ALL_PASS|passed=%u/%u|first_failed=0\n",passed,total);
+#ifdef HW_PROFILE_MODE
+  {
+    const int16_t a[3]={INT16_C(16384),INT16_C(-8192),INT16_C(4096)};
+    const int16_t b[3]={INT16_C(-4096),INT16_C(12288),INT16_C(8192)};
+    uint32_t angle=0u;
+    volatile uint32_t sink=0u;
+    for(unsigned i=0u;i<64u;++i)
+      (void)geomaris_vector_angle3_q(a,b,&angle);
+    sink=angle;
+    (void)sink;
+  }
+  {
+    const int16_t a[3]={INT16_C(20000),INT16_C(-12000),INT16_C(8000)};
+    const int16_t b[3]={INT16_C(-10000),INT16_C(18000),INT16_C(4000)};
+    int16_t out[3];
+    volatile int16_t sink=0;
+    for(unsigned i=0u;i<64u;++i){
+      (void)geomaris_vector_clamp_mag3_q(a,INT16_C(12000),out);
+      (void)geomaris_vector_cosine3_q(a,b,out);
+    }
+    sink=out[0];
+    (void)sink;
+  }
+  {
+    const geomaris_matrix3_q15 matrix={{INT16_C(8192),0,0,0,INT16_C(8192),0,0,0,INT16_C(8192)}};
+    geomaris_matrix3_q15 out;
+    volatile int sink=0;
+    for(unsigned i=0u;i<64u;++i){
+      (void)geomaris_matrix3_scale_q(&matrix,INT32_C(16384),15u,&out);
+      (void)geomaris_matrix3_transpose_q(&matrix,&out);
+    }
+    sink=out.element[0];
+    (void)sink;
+  }
+#endif
+  if(passed+skipped==total) printf("GEOMARIS_HW_ALL_PASS|passed=%u/%u|profile_skipped=%u|first_failed=0\n",passed,total,skipped);
   else printf("GEOMARIS_HW_FAIL|passed=%u/%u\n",passed,total);
+  hw_trace_dump();
 }
