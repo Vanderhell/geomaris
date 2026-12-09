@@ -23,7 +23,7 @@ The uninstrumented validation link map attributes **50103 bytes of linked flash 
 | `geomaris_affine2_compose_q` | 1 | 12217 | 12217 | 12217 |
 | `geomaris_affine2_inverse_q` | 2 | 16880 | 48 | 33713 |
 | `geomaris_along_track_progress_q` | 1 | 15689 | 15689 | 15689 |
-| `geomaris_angle_distance_q` | 0 | NOT EXERCISED | — | — |
+| `geomaris_angle_distance_q` | 64 | 156 | 142 | 1059 |
 | `geomaris_annulus_contains_q` | 1 | 817 | 817 | 817 |
 | `geomaris_approx_segment_count_u32` | 1 | 6557 | 6557 | 6557 |
 | `geomaris_approx_segment_slope_q` | 1 | 3651 | 3651 | 3651 |
@@ -85,10 +85,10 @@ The uninstrumented validation link map attributes **50103 bytes of linked flash 
 | `geomaris_sphere_overlap3_i32` | 350000 | 1445 | 1439 | 6091 |
 | `geomaris_triangle_centroid_i32` | 101335 | 533 | 46 | 3090 |
 | `geomaris_triangle_contains_edgeaware_i32` | 100009 | 5478 | 41 | 14828 |
-| `geomaris_vector_angle2_q` | 0 | NOT EXERCISED | — | — |
+| `geomaris_vector_angle2_q` | 64 | 14757 | 14631 | 22577 |
 | `geomaris_vector_angle3_q` | 64 | 17599 | 17347 | 33341 |
 | `geomaris_vector_clamp_mag3_q` | 741269 | 990 | 44 | 5369 |
-| `geomaris_vector_cosine2_q` | 0 | NOT EXERCISED | — | — |
+| `geomaris_vector_cosine2_q` | 64 | 1528 | 1427 | 7828 |
 | `geomaris_vector_cosine3_q` | 2138649 | 1496 | 50 | 8073 |
 | `geomaris_vector_lerp_norm2_q` | 504359 | 1875 | 44 | 12152 |
 | `geomaris_vector_project3_q` | 2389218 | 1369 | 46 | 4009 |

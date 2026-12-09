@@ -9,6 +9,11 @@ void hw_trace_dump(void);
 #include "geomaris/geomaris_matrix3_transpose_q.h"
 #include "geomaris/geomaris_vector_clamp_mag3_q.h"
 #include "geomaris/geomaris_vector_cosine3_q.h"
+#ifdef HW_PROFILE_MODE
+#include "geomaris/geomaris_angle_distance_q.h"
+#include "geomaris/geomaris_vector_angle2_q.h"
+#include "geomaris/geomaris_vector_cosine2_q.h"
+#endif
 typedef int (*hw_test_fn)(void);
 typedef struct { const char *name; hw_test_fn run; } hw_test_case;
 int hw_test_0(void);
@@ -200,9 +205,9 @@ void app_main(void) {
   printf("HW_RUNNING|total=%u\n",total);
   for(unsigned i=0u;i<total;++i){
 #ifdef HW_PROFILE_MODE
-    /* Its exhaustive Cartesian sweep is retained in the regular HW suite;
-       use a bounded deterministic sample for profiling. */
-    if(i==24u || i==25u || i==50u || i==51u || i==53u){++skipped;continue;}
+    /* Targeted trace image: correctness was run separately without hooks. */
+    ++skipped;
+    continue;
 #endif
     const int rc=tests[i].run();
     if(rc==0){++passed;printf("HW_TEST_PASS|index=%u|test=%s\n",i+1u,tests[i].name);}
@@ -242,9 +247,27 @@ void app_main(void) {
     sink=out.element[0];
     (void)sink;
   }
+  {
+    const int16_t a[2]={INT16_C(20000),INT16_C(-12000)};
+    const int16_t b[2]={INT16_C(-10000),INT16_C(18000)};
+    uint32_t distance=0u,angle=0u;
+    int16_t cosine=0;
+    volatile uint32_t sink=0u;
+    for(unsigned i=0u;i<64u;++i){
+      (void)geomaris_angle_distance_q((int32_t)i*INT32_C(1000),-(int32_t)i*INT32_C(2000),&distance);
+      (void)geomaris_vector_angle2_q(a,b,&angle);
+      (void)geomaris_vector_cosine2_q(a,b,&cosine);
+      sink^=distance^angle^(uint16_t)cosine;
+    }
+    (void)sink;
+  }
 #endif
-  if(passed+skipped==total) printf("GEOMARIS_HW_ALL_PASS|passed=%u/%u|profile_skipped=%u|first_failed=0\n",passed,total,skipped);
+#ifdef HW_PROFILE_MODE
+  printf("GEOMARIS_PROFILE_CALLS_DONE|skipped_correctness=%u/%u\n",skipped,total);
+#else
+  if(passed==total) printf("GEOMARIS_HW_ALL_PASS|passed=%u/%u|first_failed=0\n",passed,total);
   else printf("GEOMARIS_HW_FAIL|passed=%u/%u\n",passed,total);
+#endif
 #ifdef HW_PROFILE_MODE
   hw_trace_dump();
 #endif
